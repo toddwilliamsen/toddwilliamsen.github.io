@@ -1,0 +1,110 @@
+---
+layout: default
+title: DroogRun
+description: Local-first resume tailor, LinkedIn profile generator and reviewer, and mock-interview coach. Runs on your own machine; nothing is uploaded and nothing is invented.
+permalink: /projects/droogrun/
+---
+
+<article class="article">
+  <header class="article-hero">
+    <div class="shell">
+      <p class="eyebrow">
+        <a href="{{ '/projects/' | relative_url }}">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>Local AI</span>
+      </p>
+      <h1>DroogRun</h1>
+      <p class="lede">
+        A local-first resume tailor, LinkedIn profile drafter and reviewer, and mock-interview coach.
+        Runs on your own machine with local models—nothing leaves your computer, and nothing is invented.
+      </p>
+      <p class="meta"><span>Side project</span><span aria-hidden="true">·</span><span>Python · FastAPI · Llama-3 · local only</span></p>
+    </div>
+  </header>
+
+  <div class="shell article-body prose">
+    <p>
+      DroogRun started from a simple annoyance: most resume and interview tools either upload your career history
+      to a third-party cloud or quietly rewrite your bullets with buzzwords and metrics you never earned.
+      DroogRun binds to <code>127.0.0.1</code>, loads models with downloads disabled, and separates mechanical
+      polish from opinionated changes.
+    </p>
+    <p>
+      All screenshots below use fictional sample data for <strong>Jordan Rivera</strong>.
+    </p>
+
+    <figure class="project-figure figure-lead">
+      <img src="{{ '/images/droogrun/results.png' | relative_url }}" alt="DroogRun scorecard showing job match, quality, layout, ATS, recruiter, hiring manager, and writing scores">
+      <figcaption>Figure 1. Multi-lens scorecard (layout, ATS, recruiter, hiring manager, and writing) after tailoring a sample resume.</figcaption>
+    </figure>
+
+    <h2>1. Paste a job description and your resume</h2>
+    <p>
+      Choose <strong>More professional</strong> (typos, formatting, punctuation), <strong>Gear toward a specific role</strong>,
+      or both. Upload a <code>.docx</code>, <code>.pdf</code>, or <code>.txt</code> resume—Word uploads keep your original styles,
+      fonts, and bullets while polishing the content in place.
+    </p>
+    <figure class="project-figure">
+      <img src="{{ '/images/droogrun/setup.png' | relative_url }}" alt="DroogRun setup screen with job description and resume inputs">
+      <figcaption>Figure 2. Setup view with adjustment modes, optional job posting, and interview panel selection.</figcaption>
+    </figure>
+
+    <h2>2. Preview and download locally</h2>
+    <p>
+      Review the polished draft inline and export PDF, Word, Markdown, or TXT directly to a local <code>outputs/</code> folder.
+    </p>
+    <figure class="project-figure">
+      <img src="{{ '/images/droogrun/preview.png' | relative_url }}" alt="Resume preview modal with PDF, Word, Markdown, and TXT downloads">
+      <figcaption>Figure 3. Formatted preview and local exports.</figcaption>
+    </figure>
+
+    <h2>3. Choose your own improvements</h2>
+    <p>
+      Mechanical fixes happen automatically. Opinionated changes—softening tenure to 15+ years, labeling contract roles,
+      condensing early-career stints, adding a target title, or backing up an unproved skill—appear as opt-in cards
+      you can edit before applying.
+    </p>
+    <figure class="project-figure">
+      <img src="{{ '/images/droogrun/suggestions.png' | relative_url }}" alt="Editable suggestion cards for opt-in resume improvements">
+      <figcaption>Figure 4. Opt-in, editable suggestion cards. Nothing opinionated changes unless you select it.</figcaption>
+    </figure>
+
+    <h2>4. Draft and review your LinkedIn profile</h2>
+    <p>
+      Generate a LinkedIn headline (220-character limit), first-person About section (2,600-character limit),
+      per-role experience blocks with contract/part-time employment types split out, and a skills list—built strictly
+      from your resume text.
+    </p>
+    <figure class="project-figure">
+      <img src="{{ '/images/droogrun/linkedin.png' | relative_url }}" alt="Generated LinkedIn headline, About, and experience blocks with copy buttons">
+      <figcaption>Figure 5. Copy-ready LinkedIn sections with live character counters.</figcaption>
+    </figure>
+
+    <p>
+      Because LinkedIn sits behind a login wall, DroogRun does not scrape profile links. Instead, upload LinkedIn’s
+      <em>More &rarr; Save to PDF</em> export (or paste your profile text) to compare dates, employers, contract labels,
+      contact email, and skills against your resume.
+    </p>
+    <figure class="project-figure">
+      <img src="{{ '/images/droogrun/linkedin-review2.png' | relative_url }}" alt="LinkedIn profile review findings highlighting date mismatches, missing roles, email mismatch, and extra skills">
+      <figcaption>Figure 6. Local LinkedIn-vs-resume review with copy-ready fixes.</figcaption>
+    </figure>
+
+    <h2>Honest by design</h2>
+    <ul>
+      <li><strong>Never invents:</strong> employers, titles, dates, tools, and metrics come only from your resume.</li>
+      <li><strong>Optics are opt-in:</strong> softening tenure or condensing early roles is always a card you choose.</li>
+      <li><strong>Gaps stay visible:</strong> employment gaps are flagged as warnings, with no button to invent filler roles.</li>
+      <li><strong>Local only:</strong> binds to <code>127.0.0.1</code>; resumes, LinkedIn PDFs, and mock-interview audio never leave the machine.</li>
+    </ul>
+
+    <h2>Run it locally</h2>
+    <pre><code>python3.14 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/download_models.py --llm   # one-time
+.venv/bin/python -m droogrun.server                 # http://127.0.0.1:8765</code></pre>
+    <p>
+      Without the local Llama-3 GGUF model, DroogRun still runs with its deterministic rule-based polish and heuristics.
+    </p>
+  </div>
+</article>

@@ -6,41 +6,63 @@ description: Cloud security engineer writing about Azure, identity, ARM, automat
 
 <section class="hero">
   <div class="hero-plane" aria-hidden="true">
-    <svg class="diagram" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" role="presentation">
-      <path class="wire" d="M120 90 H1320" />
-      <path class="wire" d="M160 180 H1280" />
-      <path class="wire" d="M200 270 H1240" />
-      <path class="wire" d="M240 360 H1200" />
-      <path class="wire" d="M280 450 H1160" />
-      <path class="wire" d="M320 540 H1120" />
-      <path class="wire" d="M360 630 H1080" />
+    <svg class="diagram" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+      <defs>
+        <linearGradient id="wireFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(16,24,32,0)" />
+          <stop offset="14%" stop-color="rgba(16,24,32,0.22)" />
+          <stop offset="78%" stop-color="rgba(16,24,32,0.22)" />
+          <stop offset="100%" stop-color="rgba(16,24,32,0)" />
+        </linearGradient>
+      </defs>
 
-      <path class="wire" d="M900 60 V660" />
-      <path class="wire" d="M1040 100 V620" />
-      <path class="wire" d="M1180 140 V580" />
-      <path class="wire" d="M1320 180 V540" />
+      <!-- Blueprint grid bands -->
+      <path class="wire" stroke="url(#wireFade)" d="M40 140 H1400" />
+      <path class="wire" stroke="url(#wireFade)" d="M80 230 H1360" />
+      <path class="wire" stroke="url(#wireFade)" d="M120 320 H1320" />
+      <path class="wire" stroke="url(#wireFade)" d="M160 410 H1280" />
+      <path class="wire" stroke="url(#wireFade)" d="M200 500 H1240" />
+      <path class="wire" stroke="url(#wireFade)" d="M240 590 H1200" />
+      <path class="wire" stroke="url(#wireFade)" d="M280 680 H1160" />
+      <path class="wire" stroke="url(#wireFade)" d="M320 770 H1120" />
 
-      <path class="accent pulse" d="M720 30 V690" />
-      <path class="accent pulse-slow" d="M140 360 H1300" />
-      <path class="accent pulse" d="M200 120 L1180 600" />
+      <!-- Vertical risers — control plane -->
+      <path class="wire" d="M780 40 V860" />
+      <path class="wire" d="M930 80 V820" />
+      <path class="wire" d="M1080 120 V780" />
+      <path class="wire" d="M1230 160 V740" />
 
-      <circle class="mark mark-blink" cx="720" cy="360" r="4" />
-      <circle class="mark mark-blink-2" cx="900" cy="270" r="3" />
-      <circle class="mark mark-blink-3" cx="1040" cy="450" r="3" />
-      <circle class="mark mark-blink" cx="1180" cy="180" r="2.5" />
-      <circle class="mark mark-blink-2" cx="280" cy="540" r="2.5" />
+      <!-- Topology paths -->
+      <path class="accent pulse" d="M780 40 V860" />
+      <path class="accent pulse-slow" d="M160 410 H1280" />
+      <path class="accent pulse" d="M220 150 L1180 680" />
+      <path class="accent pulse-slow" d="M1080 120 L420 720" />
+
+      <!-- Node clusters -->
+      <circle class="mark mark-blink" cx="780" cy="410" r="6.5" />
+      <circle class="mark mark-blink-2" cx="930" cy="320" r="4.5" />
+      <circle class="mark mark-blink-3" cx="1080" cy="500" r="4.5" />
+      <circle class="mark mark-blink" cx="1230" cy="230" r="3.5" />
+      <circle class="mark mark-blink-2" cx="420" cy="590" r="3.5" />
+      <circle class="mark mark-blink-3" cx="600" cy="230" r="3" />
+      <circle class="mark mark-blink" cx="1080" cy="680" r="3" />
+      <circle class="mark mark-blink-2" cx="1230" cy="500" r="3" />
+
+      <!-- Hub rings -->
+      <circle class="ring ring-pulse" cx="780" cy="410" r="28" />
+      <circle class="ring ring-pulse-2" cx="930" cy="320" r="18" />
+      <circle class="ring" cx="1080" cy="500" r="15" />
+      <circle class="ring ring-pulse" cx="1230" cy="230" r="12" />
     </svg>
   </div>
 
-  <div class="shell hero-copy reveal">
-    <p class="brand">Todd Williamsen</p>
-    <h1>Engineering notes from the cloud.</h1>
-    <p class="hero-support">
-      I work in Azure security—identity, governance, automation—and write about the pieces that
-      actually matter when you’re shipping. ARM templates, field lessons, research experiments,
-      and the occasional side project that has nothing to do with any of that.
+  <div class="shell hero-copy">
+    <p class="brand hero-enter">Todd Williamsen</p>
+    <h1 class="hero-enter hero-enter-delay-1">Engineering notes from the cloud.</h1>
+    <p class="hero-support hero-enter hero-enter-delay-2">
+      Azure security, identity, and infrastructure as code—field notes from shipping, not theory.
     </p>
-    <div class="cta-row">
+    <div class="cta-row hero-enter hero-enter-delay-3">
       <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">Read the writing</a>
       <a class="btn btn-ghost" href="{{ '/projects/' | relative_url }}">Projects</a>
     </div>
@@ -55,13 +77,20 @@ description: Cloud security engineer writing about Azure, identity, ARM, automat
     </div>
     <div class="focus-copy reveal reveal-delay-1">
       <p>
-        Senior Cloud Security Engineer focused on Azure architecture, Entra&nbsp;ID and hybrid identity,
-        Defender, Sentinel, and the automation that keeps guardrails boring and repeatable.
+        I’m a cloud security engineer. Day job is Azure architecture—Entra&nbsp;ID and hybrid identity,
+        Defender, Sentinel, and the automation that keeps guardrails boring and repeatable: policy,
+        ARM/Bicep, and scripts that survive contact with a real tenant.
       </p>
       <p>
-        Earlier: Tier&nbsp;3 hybrid identity operations, Conditional Access and PIM, and modern management
-        for large regulated estates. The through-line is the same—secure the control plane, encode
-        defaults in the platform, and write down what breaks.
+        Before that I spent years in Tier&nbsp;3 hybrid identity operations: Conditional Access, PIM,
+        sync health, and modern management for large regulated estates. The through-line never
+        changed—secure the control plane first, encode the defaults in the platform, and write down
+        what actually breaks.
+      </p>
+      <p>
+        This site is the field notes from that work: ARM nuances, identity lessons, how-tos I wish
+        I’d had at 2&nbsp;a.m., plus the side projects on the workbench—labs, research, and the
+        occasional private-by-design app. Shipping over theory.
       </p>
     </div>
   </div>
@@ -109,6 +138,14 @@ description: Cloud security engineer writing about Azure, identity, ARM, automat
     </div>
 
     <ul class="writing-list">
+      <li class="writing-item reveal">
+        <a href="{{ '/projects/droogrun/' | relative_url }}">
+          <span class="writing-topic">Local AI</span>
+          <h3 class="writing-title">DroogRun</h3>
+          <p class="writing-blurb">Local-first resume tailor, LinkedIn drafter/reviewer, and mock-interview coach.</p>
+          <span class="writing-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
       <li class="writing-item reveal">
         <a href="https://github.com/toddwilliamsen/quantumhelix">
           <span class="writing-topic">Research</span>
