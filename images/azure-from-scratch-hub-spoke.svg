@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-labelledby="title">
+  <title id="title">Hub-and-spoke network for a new Azure environment with on-premises connectivity</title>
+
+<style>
+  .bg { fill: #f0f3f7; }
+  .panel { fill: #f7f9fb; stroke: #101820; stroke-width: 1.5; stroke-opacity: 0.35; }
+  .panel-accent { fill: #f7f9fb; stroke: #9a4e1a; stroke-width: 2; }
+  .panel-ink { fill: #101820; }
+  .chip { fill: #e8eef5; stroke: #101820; stroke-opacity: 0.2; }
+  .title { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 22px; font-weight: 700; fill: #101820; }
+  .label { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 13px; font-weight: 700; fill: #101820; letter-spacing: 0.02em; }
+  .label-inv { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 13px; font-weight: 700; fill: #f7f9fb; }
+  .sub { font-family: Source Serif 4, Georgia, serif; font-size: 12px; fill: #3d4a5c; }
+  .sub-inv { font-family: Source Serif 4, Georgia, serif; font-size: 12px; fill: #c9d2dc; }
+  .tiny { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 11px; font-weight: 600; fill: #6b7a8d; letter-spacing: 0.06em; }
+  .wire { fill: none; stroke: #101820; stroke-width: 1.4; stroke-opacity: 0.35; stroke-dasharray: 3 9; animation: viz-flow 9s linear infinite; }
+  .wire-accent { fill: none; stroke: #9a4e1a; stroke-width: 1.8; stroke-dasharray: 7 11; animation: viz-flow 2.8s linear infinite; }
+  .dot { fill: #9a4e1a; animation: viz-pulse 3.2s ease-in-out infinite; }
+  .panel-accent { animation: viz-pulse 3.2s ease-in-out infinite; }
+  @keyframes viz-flow { to { stroke-dashoffset: -72; } }
+  @keyframes viz-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  @media (prefers-reduced-motion: reduce) { .wire, .wire-accent, .dot, .panel-accent { animation: none; } }
+</style>
+
+  <rect class="bg" width="960" height="580"/>
+
+  <text class="title" x="40" y="48">Network — Hub-and-Spoke Starting Point</text>
+  <text class="sub" x="40" y="72">Plan non-overlapping IP space first. Every spoke egresses through the hub firewall.</text>
+
+  <!-- on-prem -->
+  <rect class="panel-ink" x="40" y="220" width="170" height="130" rx="3"/>
+  <text class="label-inv" x="58" y="250">On-premises</text>
+  <text class="sub-inv" x="58" y="276">10.100.0.0/16</text>
+  <text class="sub-inv" x="58" y="298">AD DS · DNS</text>
+  <text class="sub-inv" x="58" y="320">Branch offices</text>
+
+  <path class="wire-accent" d="M210 285 H320"/>
+  <text class="tiny" x="222" y="275">EXPRESSROUTE</text>
+  <text class="tiny" x="236" y="305">OR S2S VPN</text>
+
+  <!-- hub -->
+  <rect class="panel-accent" x="320" y="150" width="300" height="270" rx="3"/>
+  <text class="tiny" x="340" y="176">HUB VNET · sub-connectivity-prod</text>
+  <text class="label" x="340" y="200">vnet-hub-cus · 10.0.0.0/22</text>
+  <rect class="chip" x="340" y="216" width="260" height="34" rx="3"/>
+  <text class="label" x="354" y="238">Azure Firewall</text><text class="sub" x="480" y="238">egress + east-west</text>
+  <rect class="chip" x="340" y="258" width="260" height="34" rx="3"/>
+  <text class="label" x="354" y="280">VPN / ER Gateway</text><text class="sub" x="490" y="280">hybrid link</text>
+  <rect class="chip" x="340" y="300" width="260" height="34" rx="3"/>
+  <text class="label" x="354" y="322">Azure Bastion</text><text class="sub" x="480" y="322">no public RDP/SSH</text>
+  <rect class="chip" x="340" y="342" width="260" height="34" rx="3"/>
+  <text class="label" x="354" y="364">DNS Private Resolver</text><text class="sub" x="510" y="364">+ private zones</text>
+  <text class="sub" x="340" y="404">DDoS Protection · NSG flow logs</text>
+
+  <!-- spokes -->
+  <rect class="panel" x="700" y="100" width="220" height="110" rx="3"/>
+  <text class="tiny" x="718" y="124">SPOKE · CORP</text>
+  <text class="label" x="718" y="148">vnet-hr-prod</text>
+  <text class="sub" x="718" y="170">10.1.0.0/20</text>
+  <text class="sub" x="718" y="190">Private endpoints only</text>
+
+  <rect class="panel" x="700" y="230" width="220" height="110" rx="3"/>
+  <text class="tiny" x="718" y="254">SPOKE · CORP</text>
+  <text class="label" x="718" y="278">vnet-hr-dev</text>
+  <text class="sub" x="718" y="300">10.1.16.0/20</text>
+  <text class="sub" x="718" y="320">Same policy, smaller SKUs</text>
+
+  <rect class="panel" x="700" y="360" width="220" height="110" rx="3"/>
+  <text class="tiny" x="718" y="384">SPOKE · ONLINE</text>
+  <text class="label" x="718" y="408">vnet-web-prod</text>
+  <text class="sub" x="718" y="430">10.2.0.0/20</text>
+  <text class="sub" x="718" y="450">App Gateway + WAF ingress</text>
+
+  <path class="wire" d="M620 230 H660 V155 H700"/>
+  <path class="wire" d="M620 285 H700"/>
+  <path class="wire" d="M620 340 H660 V415 H700"/>
+  <text class="tiny" x="628" y="276">PEERING</text>
+  <circle class="dot" cx="660" cy="285" r="4"/>
+
+  <rect class="panel-ink" x="320" y="470" width="600" height="70" rx="3"/>
+  <text class="label-inv" x="340" y="500">UDR on every spoke subnet:  0.0.0.0/0  →  Azure Firewall</text>
+  <text class="sub-inv" x="340" y="524">Outgrowing this? Azure Virtual WAN is the same idea, managed for many regions and branches.</text>
+</svg>

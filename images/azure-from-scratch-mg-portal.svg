@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">Azure portal style view of a management group hierarchy for a new environment</title>
+
+<style>
+  .bg { fill: #f0f3f7; }
+  .frame { fill: #ffffff; stroke: #101820; stroke-width: 1.2; stroke-opacity: 0.3; }
+  .topbar { fill: #101820; }
+  .search { fill: #2a3542; }
+  .brand { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 14px; font-weight: 600; fill: #f7f9fb; }
+  .search-text { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 12px; fill: #9aa6b4; }
+  .crumb { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 12px; fill: #6b7a8d; }
+  .h1 { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 20px; font-weight: 600; fill: #101820; }
+  .cmd { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 12px; fill: #9a4e1a; font-weight: 600; }
+  .th { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 12px; font-weight: 700; fill: #3d4a5c; }
+  .td { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 13px; fill: #101820; }
+  .td-strong { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 13px; font-weight: 700; fill: #101820; }
+  .td-muted { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 12px; fill: #6b7a8d; }
+  .row-alt { fill: #f7f9fb; }
+  .row-hi { fill: #f6ece4; }
+  .rule { stroke: #101820; stroke-opacity: 0.12; stroke-width: 1; }
+  .tree { fill: none; stroke: #6b7a8d; stroke-width: 1; stroke-opacity: 0.6; }
+  .mg { fill: #9a4e1a; }
+  .sub-ico { fill: #e3a008; }
+  .pill { fill: #e8eef5; }
+  .pill-accent { fill: #9a4e1a; }
+  .pill-text { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 11px; font-weight: 600; fill: #3d4a5c; }
+  .pill-text-inv { font-family: Segoe UI, Avenir Next, sans-serif; font-size: 11px; font-weight: 600; fill: #ffffff; }
+  .dot-red { fill: #e5534b; } .dot-yel { fill: #e3a008; } .dot-grn { fill: #3fb950; }
+</style>
+
+  <rect class="bg" width="960" height="600"/>
+  <rect class="frame" x="20" y="20" width="920" height="560" rx="6"/>
+
+  <rect class="topbar" x="20" y="20" width="920" height="40" rx="6"/>
+  <rect class="topbar" x="20" y="40" width="920" height="20"/>
+  <circle class="dot-red" cx="40" cy="40" r="5"/><circle class="dot-yel" cx="56" cy="40" r="5"/><circle class="dot-grn" cx="72" cy="40" r="5"/>
+  <text class="brand" x="96" y="45">Microsoft Azure</text>
+  <rect class="search" x="300" y="29" width="360" height="22" rx="3"/>
+  <text class="search-text" x="314" y="44">Search resources, services, and docs (G+/)</text>
+
+  <text class="crumb" x="44" y="88">Home  ›  Management groups</text>
+  <text class="h1" x="44" y="118">Management groups</text>
+  <text class="cmd" x="44" y="146" xml:space="preserve">＋ Create      ↻ Refresh      ⇄ Move      ⚙ Settings</text>
+  <line class="rule" x1="44" y1="160" x2="916" y2="160"/>
+
+  <text class="th" x="60" y="182">Name</text>
+  <text class="th" x="450" y="182">Type</text>
+  <text class="th" x="630" y="182">Policy assignments</text>
+  <text class="th" x="768" y="182">Purpose</text>
+  <line class="rule" x1="44" y1="192" x2="916" y2="192"/>
+
+  <!-- rows: 28px each starting y=192 -->
+  <rect class="mg" x="60" y="201" width="12" height="12" rx="2"/>
+  <text class="td-strong" x="80" y="212">Tenant Root Group</text>
+  <text class="td-muted" x="450" y="212">Management group</text>
+  <text class="td-muted" x="630" y="212">0 (leave empty)</text>
+  <text class="td-muted" x="768" y="212">Never deploy here</text>
+
+  <rect class="row-hi" x="44" y="220" width="872" height="28"/>
+  <path class="tree" d="M66 213 V234 H82"/>
+  <rect class="mg" x="86" y="228" width="12" height="12" rx="2"/>
+  <text class="td-strong" x="106" y="239">contoso  (intermediate root)</text>
+  <text class="td" x="450" y="239">Management group</text>
+  <rect class="pill-accent" x="630" y="226" width="96" height="18" rx="9"/><text class="pill-text-inv" x="640" y="239">12 · baseline</text>
+  <text class="td" x="768" y="239">Org-wide guardrails</text>
+
+  <path class="tree" d="M92 240 V262 H108"/>
+  <rect class="mg" x="112" y="256" width="12" height="12" rx="2"/>
+  <text class="td-strong" x="132" y="267">Platform</text>
+  <text class="td" x="450" y="267">Management group</text>
+  <rect class="pill" x="630" y="254" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="267">4</text>
+  <text class="td" x="768" y="267">Shared services</text>
+
+  <rect class="row-alt" x="44" y="276" width="872" height="28"/>
+  <path class="tree" d="M118 268 V290 H134"/>
+  <rect class="mg" x="138" y="284" width="12" height="12" rx="2"/>
+  <text class="td" x="158" y="295">Identity   ·   <tspan class="td-muted">sub-identity-prod</tspan></text>
+  <text class="td" x="450" y="295">Management group</text>
+  <rect class="pill" x="630" y="282" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="295">2</text>
+  <text class="td" x="768" y="295">DCs, Entra DS</text>
+
+  <path class="tree" d="M118 290 V318 H134"/>
+  <rect class="mg" x="138" y="312" width="12" height="12" rx="2"/>
+  <text class="td" x="158" y="323">Management   ·   <tspan class="td-muted">sub-management-prod</tspan></text>
+  <text class="td" x="450" y="323">Management group</text>
+  <rect class="pill" x="630" y="310" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="323">2</text>
+  <text class="td" x="768" y="323">Log Analytics, Sentinel</text>
+
+  <rect class="row-alt" x="44" y="332" width="872" height="28"/>
+  <path class="tree" d="M118 318 V346 H134"/>
+  <rect class="mg" x="138" y="340" width="12" height="12" rx="2"/>
+  <text class="td" x="158" y="351">Connectivity   ·   <tspan class="td-muted">sub-connectivity-prod</tspan></text>
+  <text class="td" x="450" y="351">Management group</text>
+  <rect class="pill" x="630" y="338" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="351">3</text>
+  <text class="td" x="768" y="351">Hub, firewall, DNS</text>
+
+  <path class="tree" d="M92 262 V374 H108"/>
+  <rect class="mg" x="112" y="368" width="12" height="12" rx="2"/>
+  <text class="td-strong" x="132" y="379">Landing Zones</text>
+  <text class="td" x="450" y="379">Management group</text>
+  <rect class="pill" x="630" y="366" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="379">6</text>
+  <text class="td" x="768" y="379">Application workloads</text>
+
+  <rect class="row-alt" x="44" y="388" width="872" height="28"/>
+  <path class="tree" d="M118 380 V402 H134"/>
+  <rect class="mg" x="138" y="396" width="12" height="12" rx="2"/>
+  <text class="td" x="158" y="407">Corp   ·   <tspan class="td-muted">sub-hr-prod, sub-hr-dev</tspan></text>
+  <text class="td" x="450" y="407">Management group</text>
+  <rect class="pill" x="630" y="394" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="407">3</text>
+  <text class="td" x="768" y="407">Private, no public IPs</text>
+
+  <path class="tree" d="M118 402 V430 H134"/>
+  <rect class="mg" x="138" y="424" width="12" height="12" rx="2"/>
+  <text class="td" x="158" y="435">Online   ·   <tspan class="td-muted">sub-web-prod</tspan></text>
+  <text class="td" x="450" y="435">Management group</text>
+  <rect class="pill" x="630" y="422" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="435">2</text>
+  <text class="td" x="768" y="435">Internet-facing via WAF</text>
+
+  <rect class="row-alt" x="44" y="444" width="872" height="28"/>
+  <path class="tree" d="M92 374 V458 H108"/>
+  <rect class="mg" x="112" y="452" width="12" height="12" rx="2"/>
+  <text class="td-strong" x="132" y="463">Sandbox   ·   <tspan class="td-muted">sub-sandbox-todd</tspan></text>
+  <text class="td" x="450" y="463">Management group</text>
+  <rect class="pill" x="630" y="450" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="463">2</text>
+  <text class="td" x="768" y="463">Budget-capped, isolated</text>
+
+  <path class="tree" d="M92 458 V486 H108"/>
+  <rect class="mg" x="112" y="480" width="12" height="12" rx="2"/>
+  <text class="td-strong" x="132" y="491">Decommissioned</text>
+  <text class="td" x="450" y="491">Management group</text>
+  <rect class="pill" x="630" y="478" width="40" height="18" rx="9"/><text class="pill-text" x="642" y="491">1</text>
+  <text class="td" x="768" y="491">Deny all new resources</text>
+
+  <line class="rule" x1="44" y1="508" x2="916" y2="508"/>
+  <text class="td-muted" x="44" y="536">Group by purpose and policy needs, not by org chart. Subscriptions are the unit of scale, billing, and blast radius.</text>
+  <text class="td-muted" x="44" y="558">Illustrative portal view</text>
+</svg>

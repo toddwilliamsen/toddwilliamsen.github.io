@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title">
+  <title id="title">The eight Azure landing zone design areas in build order</title>
+
+<style>
+  .bg { fill: #f0f3f7; }
+  .panel { fill: #f7f9fb; stroke: #101820; stroke-width: 1.5; stroke-opacity: 0.35; }
+  .panel-accent { fill: #f7f9fb; stroke: #9a4e1a; stroke-width: 2; }
+  .panel-ink { fill: #101820; }
+  .title { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 22px; font-weight: 700; fill: #101820; }
+  .label { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 14px; font-weight: 700; fill: #101820; letter-spacing: 0.02em; }
+  .label-inv { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 14px; font-weight: 700; fill: #f7f9fb; }
+  .sub { font-family: Source Serif 4, Georgia, serif; font-size: 12.5px; fill: #3d4a5c; }
+  .num { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 15px; font-weight: 700; fill: #f7f9fb; }
+  .tiny { font-family: Syne, Avenir Next, Segoe UI, sans-serif; font-size: 11px; font-weight: 600; fill: #6b7a8d; letter-spacing: 0.06em; }
+  .badge { fill: #9a4e1a; }
+  .wire-accent { fill: none; stroke: #9a4e1a; stroke-width: 1.8; stroke-dasharray: 7 11; animation: viz-flow 2.8s linear infinite; }
+  .panel-accent { animation: viz-pulse 3.2s ease-in-out infinite; }
+  @keyframes viz-flow { to { stroke-dashoffset: -72; } }
+  @keyframes viz-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  @media (prefers-reduced-motion: reduce) { .wire-accent, .panel-accent { animation: none; } }
+</style>
+
+  <rect class="bg" width="960" height="620"/>
+
+  <text class="title" x="40" y="48">Build Order — Eight Design Areas</text>
+  <text class="sub" x="40" y="72">Cloud Adoption Framework landing zone design areas, in the order I would actually stand them up</text>
+
+  <path class="wire-accent" d="M64 116 V560"/>
+
+  <rect class="panel" x="96" y="96" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="118" r="15"/><text class="num" x="59" y="123">1</text>
+  <text class="label" x="116" y="123">Billing &amp; Entra tenant</text>
+  <text class="sub" x="400" y="123">EA / MCA enrollment · tenant ownership · break-glass accounts</text>
+
+  <rect class="panel" x="96" y="150" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="172" r="15"/><text class="num" x="59" y="177">2</text>
+  <text class="label" x="116" y="177">Identity &amp; access</text>
+  <text class="sub" x="400" y="177">PIM · Conditional Access · group-based RBAC · managed identities</text>
+
+  <rect class="panel" x="96" y="204" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="226" r="15"/><text class="num" x="59" y="231">3</text>
+  <text class="label" x="116" y="231">Resource organization</text>
+  <text class="sub" x="400" y="231">Management groups · subscriptions · naming &amp; tagging standard</text>
+
+  <rect class="panel" x="96" y="258" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="280" r="15"/><text class="num" x="59" y="285">4</text>
+  <text class="label" x="116" y="285">Governance</text>
+  <text class="sub" x="400" y="285">Azure Policy (audit → deny) · allowed regions · budgets &amp; cost owners</text>
+
+  <rect class="panel" x="96" y="312" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="334" r="15"/><text class="num" x="59" y="339">5</text>
+  <text class="label" x="116" y="339">Network topology</text>
+  <text class="sub" x="400" y="339">IP plan · hub-spoke or vWAN · DNS · firewall · hybrid connectivity</text>
+
+  <rect class="panel" x="96" y="366" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="388" r="15"/><text class="num" x="59" y="393">6</text>
+  <text class="label" x="116" y="393">Security</text>
+  <text class="sub" x="400" y="393">Defender for Cloud · Key Vault · private endpoints · Sentinel</text>
+
+  <rect class="panel" x="96" y="420" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="442" r="15"/><text class="num" x="59" y="447">7</text>
+  <text class="label" x="116" y="447">Management</text>
+  <text class="sub" x="400" y="447">Log Analytics · diagnostics · backup &amp; DR · patching · alerts</text>
+
+  <rect class="panel" x="96" y="474" width="824" height="44" rx="3"/>
+  <circle class="badge" cx="64" cy="496" r="15"/><text class="num" x="59" y="501">8</text>
+  <text class="label" x="116" y="501">Platform automation</text>
+  <text class="sub" x="400" y="501">Bicep / Terraform · pipelines with OIDC · subscription vending</text>
+
+  <rect class="panel-ink" x="96" y="538" width="824" height="50" rx="3"/>
+  <text class="label-inv" x="116" y="569">Workloads land here — application landing zones inherit everything above</text>
+  <circle class="badge" cx="64" cy="563" r="9"/>
+</svg>
